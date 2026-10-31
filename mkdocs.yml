@@ -1,7 +1,7 @@
 site_name: FlexAudioLink
 site_description: Low-latency wireless audio bridge
-site_url: https://gab.github.io/FlexAudioLink/
-repo_url: https://github.com/gab/FlexAudioLink
+site_url: https://gab-k.github.io/FlexAudioLink/
+repo_url: https://github.com/gab-k/FlexAudioLink
 repo_name: FlexAudioLink
 
 theme:
