@@ -16,3 +16,6 @@ python/*.wav
 
 # Machine-local CMake preset overrides
 CMakeUserPresets.json
+
+# VS Code local history
+.history/
