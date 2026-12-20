@@ -1,0 +1,53 @@
+(version 1)
+
+# JLCPCB multilayer, 1 oz outer copper, routed edges.
+# https://jlcpcb.com/capabilities/pcb-capabilities
+# Default routing clearance is 0.10 mm. Reserve 0.09 mm for trace pairs.
+(rule "Trace spacing"
+    (condition "A.Type == 'Track' && B.Type == 'Track' && A.NetClass == 'Default' && B.NetClass == 'Default'")
+    (constraint clearance (min 0.09mm)))
+
+(rule "SMD pad spacing"
+    (condition "A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'")
+    (constraint clearance (min 0.15mm)))
+
+# KiCad models thermal vias and the printed antenna ground via as pads.
+# Component leads have a solder mask opening on at least one side.
+(rule "Via holes modeled as pads"
+    (condition "A.Pad_Type == 'Through-hole' && !A.existsOnLayer('F.Mask') && !A.existsOnLayer('B.Mask')")
+    (constraint annular_width (min 0.05mm)))
+
+(rule "Component hole spacing"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && (A.existsOnLayer('F.Mask') || A.existsOnLayer('B.Mask')) && (B.existsOnLayer('F.Mask') || B.existsOnLayer('B.Mask'))")
+    (constraint hole_to_hole (min 0.45mm)))
+
+(rule "Plated component holes"
+    (condition "A.Pad_Type == 'Through-hole' && (A.existsOnLayer('F.Mask') || A.existsOnLayer('B.Mask'))")
+    (constraint annular_width (min 0.15mm))
+    (constraint hole_clearance (min 0.28mm)))
+
+(rule "Inner layer plated component holes"
+    (layer inner)
+    (condition "A.Pad_Type == 'Through-hole' && (A.existsOnLayer('F.Mask') || A.existsOnLayer('B.Mask'))")
+    (constraint hole_clearance (min 0.30mm)))
+
+(rule "Plated slots"
+    (condition "A.Pad_Type == 'Through-hole' && A.Hole_Size_X != A.Hole_Size_Y")
+    (constraint hole_size (min 0.35mm)))
+
+(rule "Non-plated holes"
+    (condition "A.Pad_Type == 'NPTH, mechanical'")
+    (constraint hole_size (min 0.50mm)))
+
+(rule "Non-plated slots"
+    (condition "A.Pad_Type == 'NPTH, mechanical' && A.Hole_Size_X != A.Hole_Size_Y")
+    (constraint hole_size (min 1.0mm)))
+
+# Vias without JLCPCB surcharge: hole >= 0.3 mm with diameter >= 0.4 mm
+# (board minimums), or on multilayer boards hole >= 0.2 mm with diameter >= 0.45 mm.
+(rule "No-surcharge vias with small holes"
+    (condition "A.Type == 'Via' && A.Hole < 0.3mm")
+    (constraint via_diameter (min 0.45mm)))
+
+(rule "Conventional through vias only"
+    (constraint disallow micro_via blind_via buried_via))
