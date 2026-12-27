@@ -4074,7 +4074,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Keep C7 and C8 close to their respective\noutput and PVSS pins. Use a separate GND\nvia for each net tie (NT1 and NT2)."
+	(text "Keep C9 and C10 close to their respective\noutput and PVSS pins. Use a separate GND\nvia for each net tie (NT1 and NT2)."
 		(exclude_from_sim no)
 		(at 220.98 121.92 0)
 		(effects
@@ -4085,7 +4085,7 @@
 		)
 		(uuid "0b93a714-8578-41c2-9866-80c93065c9b0")
 	)
-	(text "Place C2 and C3 close to PVDD.\nReturn C2 to PVSS1 and C3 to PVSS2.\nKeep both input current loops short."
+	(text "Place C8 and C11 close to PVDD.\nReturn C8 to PVSS1 and C11 to PVSS2.\nKeep both input current loops short."
 		(exclude_from_sim no)
 		(at 275.59 92.71 0)
 		(effects
@@ -4107,7 +4107,18 @@
 		)
 		(uuid "aea94a7d-1710-4d24-9ff5-991b1d4ef759")
 	)
-	(text "Protected 1S pack only. Verify pin 1 (+) and pack wiring before connection.\n2-pin default: fit R3 and R6 only.\n3-pin: omit R3. See hardware/notes.md for R6-R9 and reverse protection."
+	(text "Reverse-battery protection based on ADI AN-171, Fig. 7.\nQ2 = pass FET (MP2), Q1 = reverse-polarity detector (MP1)."
+		(exclude_from_sim no)
+		(at 254 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8a7273f1-b3a4-4122-818a-688ca7255def")
+	)
+	(text "Protected 1S pack only. Verify pin 1 (+) and pack wiring before connection.\n2-pin default: fit R5 and R9 only.\n3-pin: omit R9. See hardware/notes.md for R5-R8 and reverse protection."
 		(exclude_from_sim no)
 		(at 311.15 55.88 0)
 		(effects
@@ -4118,7 +4129,7 @@
 		)
 		(uuid "b9732aa1-d6fd-42da-b72b-a2f232b62743")
 	)
-	(text "D1  Charge error\nD2  Charging\nD3  Host controlled"
+	(text "D2  Charge error\nD3  Charging\nD4  Host controlled"
 		(exclude_from_sim no)
 		(at 220.98 187.96 0)
 		(effects
@@ -4129,7 +4140,7 @@
 		)
 		(uuid "bfcce462-25ba-462e-8db9-264237949e0d")
 	)
-	(text "Place D101 at J1 and C1/C15 at the PMIC VBUS pin."
+	(text "Place D1 at J1 and C2/C4 at the PMIC VBUS pin."
 		(exclude_from_sim no)
 		(at 99.06 78.74 0)
 		(effects
@@ -7237,7 +7248,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0c9648b4-b49b-4637-8594-9e9c52de003e")
-		(property "Reference" "R4"
+		(property "Reference" "R3"
 			(at 269.24 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7281,7 +7292,7 @@
 				)
 			)
 		)
-		(property "Description" "AN-171 Fig 7 (charger-safe reverse-battery protection): R1, Q1 gate pull-down."
+		(property "Description" "Q2 gate pull-down"
 			(at 266.7 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -7356,7 +7367,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R4")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -7374,7 +7385,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1038f8fd-53a2-4e6e-be96-5dd7637b3914")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR031"
 			(at 293.37 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -7434,7 +7445,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR025")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -7451,7 +7462,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "13bb7f65-0f89-4abe-9d42-c01da89ea2ba")
-		(property "Reference" "D2"
+		(property "Reference" "D3"
 			(at 238.76 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7559,7 +7570,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "D2")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -7576,7 +7587,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "19386bf3-f913-43cc-a87b-89852584f7ef")
-		(property "Reference" "TP3"
+		(property "Reference" "TP2"
 			(at 219.71 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7637,7 +7648,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP3")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -7655,7 +7666,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "1b190323-f09a-4b1c-b9d2-fb35d37dd469")
-		(property "Reference" "R9"
+		(property "Reference" "R8"
 			(at 377.19 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7763,7 +7774,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R9")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -7780,7 +7791,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d5ea537-f91e-4972-902c-52abd39bc28e")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR07"
 			(at 137.16 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -7840,7 +7851,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR019")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -7857,7 +7868,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1e8be477-d611-42a9-a81b-16ab1309f581")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR032"
 			(at 293.37 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -7917,7 +7928,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR039")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -7934,7 +7945,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1ed2411e-1525-4321-8099-b7b5d1f0fa20")
-		(property "Reference" "D1"
+		(property "Reference" "D2"
 			(at 238.76 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8042,7 +8053,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "D1")
+					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -8059,7 +8070,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2354a00d-7953-4dd9-8895-5358992740f5")
-		(property "Reference" "C1"
+		(property "Reference" "C4"
 			(at 175.26 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8200,7 +8211,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C1")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -8217,7 +8228,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25e55031-511e-4e98-8c08-a003466e6ed5")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR05"
 			(at 114.3 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -8277,7 +8288,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR023")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -8376,7 +8387,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "286f4256-0f76-4853-898e-cbd1cd4516cc")
-		(property "Reference" "C13"
+		(property "Reference" "C1"
 			(at 156.21 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8517,7 +8528,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C13")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -8535,7 +8546,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2b290f94-23c9-4822-9c5a-6d1f0632727e")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR023"
 			(at 275.59 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -8595,7 +8606,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR010")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -8612,7 +8623,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d59415c-d842-47d5-8474-b843de5f042e")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR035"
 			(at 379.73 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8672,7 +8683,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR020")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -8766,7 +8777,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e407bba-9e17-4ee8-b86d-2cba5b50eef9")
-		(property "Reference" "C14"
+		(property "Reference" "C3"
 			(at 167.64 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8907,7 +8918,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C14")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -8924,7 +8935,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31f78f62-4cbd-4906-aa41-ec696dec88ee")
-		(property "Reference" "#PWR004"
+		(property "Reference" "#PWR012"
 			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8984,7 +8995,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR004")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -9001,7 +9012,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34aad41f-c21d-4a98-9570-9a35a7afffe9")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR020"
 			(at 248.92 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9061,7 +9072,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR033")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -9079,7 +9090,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37c52058-6506-402e-8346-34cef780d23a")
-		(property "Reference" "#FLG002"
+		(property "Reference" "#FLG01"
 			(at 45.72 80.645 0)
 			(hide yes)
 			(show_name no)
@@ -9139,7 +9150,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#FLG002")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -9156,7 +9167,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b75f6dc-0ea5-4e8d-a95f-6ca31acf8dc2")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR019"
 			(at 248.92 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9216,7 +9227,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR029")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -9233,7 +9244,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3ca45da3-5492-4111-a4f8-29106468280d")
-		(property "Reference" "C5"
+		(property "Reference" "C6"
 			(at 248.92 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9374,7 +9385,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C5")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -9527,7 +9538,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "40906cff-5344-45f6-9373-8e0064093b80")
-		(property "Reference" "Q2"
+		(property "Reference" "Q1"
 			(at 267.97 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9571,7 +9582,7 @@
 				)
 			)
 		)
-		(property "Description" "AN-171 Fig 7 (charger-safe reverse-battery protection): MP1 detector. Source to VBAT, gate to battery connector +, drain to Q1 gate. Reversed pack pulls the gate negative, Q2 turns on and holds Q1 off even with the charger running. SOT-23 pinout 1 G, 2 S, 3 D. Alternates need Vgs >= +-12 V (sees 2x Vbat), Vds >= 12 V, Vgs(th) max <= 1.5 V; DMG2305UX (+-8 V) is NOT OK here"
+		(property "Description" "Reverse-polarity detector. Source to VBAT, gate to battery connector +, drain to Q2 gate. Reversed pack pulls the gate negative, Q1 turns on and holds Q2 off even with the charger running. SOT-23 pinout 1 G, 2 S, 3 D. Alternates need Vgs >= +-12 V (sees 2x Vbat), Vds >= 12 V, Vgs(th) max <= 1.5 V; DMG2305UX (+-8 V) is NOT OK here"
 			(at 269.24 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9638,7 +9649,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "Q2")
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -9655,7 +9666,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45267700-f29f-4a46-9b49-4c98d2049a8d")
-		(property "Reference" "#PWR008"
+		(property "Reference" "#PWR017"
 			(at 246.38 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -9715,7 +9726,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR008")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -9732,7 +9743,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4924866b-0cec-41a4-9b1e-d74c4beea40f")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR033"
 			(at 349.25 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9792,7 +9803,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR017")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -9809,7 +9820,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "49655df6-be17-404a-9ae9-5bce8db3e391")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR024"
 			(at 275.59 127 0)
 			(hide yes)
 			(show_name no)
@@ -9869,7 +9880,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR037")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -9886,7 +9897,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a9660dd-fd33-4fca-8aac-9be4ba787ca1")
-		(property "Reference" "C16"
+		(property "Reference" "C14"
 			(at 295.91 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9930,7 +9941,7 @@
 				)
 			)
 		)
-		(property "Description" "LDO1 output, C11 and C16 together require >= 6 uF effective at 3.3 V"
+		(property "Description" "LDO1 output, C13 and C14 together require >= 6 uF effective at 3.3 V"
 			(at 293.37 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10027,7 +10038,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C16")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -10044,7 +10055,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c249723-b2e6-43b7-b24f-df856a55c37a")
-		(property "Reference" "C3"
+		(property "Reference" "C11"
 			(at 269.24 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10185,7 +10196,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C3")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -10202,7 +10213,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4fe2d734-e6fa-42c6-8f6f-70e4cb789b0c")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR016"
 			(at 236.22 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -10262,7 +10273,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR007")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -10454,7 +10465,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "534a6f57-dc6a-49e7-8fd8-7d8177b98675")
-		(property "Reference" "C4"
+		(property "Reference" "C5"
 			(at 238.76 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10595,7 +10606,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C4")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -10612,7 +10623,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5993f256-6957-46cb-8502-ca2e469311b0")
-		(property "Reference" "C11"
+		(property "Reference" "C13"
 			(at 283.21 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10656,7 +10667,7 @@
 				)
 			)
 		)
-		(property "Description" "LDO1 output, C11 and C16 together require >= 6 uF effective at 3.3 V"
+		(property "Description" "LDO1 output, C13 and C14 together require >= 6 uF effective at 3.3 V"
 			(at 280.67 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10753,7 +10764,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C11")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -10770,7 +10781,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a9c322d-aedd-434c-afb1-6971ee2dfda8")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR06"
 			(at 133.35 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -10830,7 +10841,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR018")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -10847,7 +10858,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5e5c1d6f-c822-449e-b2f5-cd7af2939c1d")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR034"
 			(at 369.57 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -10907,7 +10918,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR038")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -10924,7 +10935,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6ad515d5-5c87-4b38-9969-c0bdca32858a")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR02"
 			(at 39.37 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -10984,7 +10995,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR015")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -11084,7 +11095,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "727375b6-abb0-406a-aa97-6d71b29a8b79")
-		(property "Reference" "R3"
+		(property "Reference" "R9"
 			(at 377.19 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11192,7 +11203,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R3")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -11209,7 +11220,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "73b6bd2d-4d02-4f33-b30e-95583a46a95f")
-		(property "Reference" "#PWR002"
+		(property "Reference" "#PWR013"
 			(at 172.72 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -11269,7 +11280,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR002")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -11287,7 +11298,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "745bf74e-4694-464e-9a7a-5a9da16ff976")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR027"
 			(at 278.13 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -11347,7 +11358,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR030")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -11365,7 +11376,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "764fd0c2-ca10-4b2c-bcbe-219123220762")
-		(property "Reference" "TP7"
+		(property "Reference" "TP6"
 			(at 303.53 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11426,7 +11437,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP7")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -11443,7 +11454,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d5f5712-8098-426d-83f4-88e408c418b3")
-		(property "Reference" "#PWR009"
+		(property "Reference" "#PWR026"
 			(at 275.59 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -11503,7 +11514,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR009")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -11520,7 +11531,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8049b2c5-d137-40dd-8e4f-e7bf3f9d18b1")
-		(property "Reference" "D3"
+		(property "Reference" "D4"
 			(at 238.76 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11628,7 +11639,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "D3")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -11645,7 +11656,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82039f2e-7b94-4c9b-bd99-347a489839d8")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR018"
 			(at 248.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -11705,7 +11716,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR024")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -11722,7 +11733,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "86398507-b205-497d-86b8-1731ce564cd8")
-		(property "Reference" "D101"
+		(property "Reference" "D1"
 			(at 116.84 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11836,7 +11847,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "D101")
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -11897,7 +11908,7 @@
 				)
 			)
 		)
-		(property "Description" "JST PH battery, pin 1 positive. R6/R7 select pin 2, R8/R9 select pin 3. Default 2-pin, optional 3-pin."
+		(property "Description" "JST PH battery, pin 1 positive. R5/R6 select pin 2, R7/R8 select pin 3. Default 2-pin, optional 3-pin."
 			(at 387.35 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -11992,7 +12003,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "88e7df4a-5bd6-4217-a651-c604203e45a9")
-		(property "Reference" "C9"
+		(property "Reference" "C12"
 			(at 283.21 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12133,7 +12144,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C9")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -12150,7 +12161,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "89029bf8-eb00-433f-bed1-5da1cdd99dba")
-		(property "Reference" "C8"
+		(property "Reference" "C10"
 			(at 259.08 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12291,7 +12302,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C8")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -12309,7 +12320,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d8e412e-3646-4c3d-959d-83e9c2768d0a")
-		(property "Reference" "#FLG001"
+		(property "Reference" "#FLG02"
 			(at 66.04 41.275 0)
 			(hide yes)
 			(show_name no)
@@ -12369,7 +12380,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#FLG001")
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -12387,7 +12398,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "90690183-be44-4b5c-8ab7-992fe629dc2a")
-		(property "Reference" "TP4"
+		(property "Reference" "TP3"
 			(at 283.21 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12449,7 +12460,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP4")
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -12466,7 +12477,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9855c168-62b9-43e5-b0c2-f34c6edd35d4")
-		(property "Reference" "#PWR001"
+		(property "Reference" "#PWR014"
 			(at 203.2 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -12526,7 +12537,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR001")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -12543,7 +12554,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9fab8bbe-10bd-4078-a15b-a34170a6bf57")
-		(property "Reference" "C6"
+		(property "Reference" "C7"
 			(at 257.81 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12684,7 +12695,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C6")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -12702,7 +12713,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fb7f6e8-b8ee-4273-9e14-79c0431a35b6")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR010"
 			(at 157.48 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12762,7 +12773,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR031")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -12779,7 +12790,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a2117572-d155-4556-8395-d4e465bced7e")
-		(property "Reference" "C2"
+		(property "Reference" "C8"
 			(at 259.08 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12920,7 +12931,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C2")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -12937,7 +12948,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a370fbdc-8a40-4984-a028-07a89c8aa959")
-		(property "Reference" "C7"
+		(property "Reference" "C9"
 			(at 259.08 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13078,7 +13089,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C7")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -13095,7 +13106,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a831a3ae-cfc4-47b7-8420-5a9f3c7f58ca")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR08"
 			(at 148.59 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13155,7 +13166,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR026")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -13172,7 +13183,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a844b779-8211-4648-b1a0-204a98fdbe77")
-		(property "Reference" "R5"
+		(property "Reference" "R4"
 			(at 299.72 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13214,7 +13225,7 @@
 				)
 			)
 		)
-		(property "Description" "AN-171 Fig 7 (charger-safe reverse-battery protection): R2 across Q1. Biases Q2 off with no pack."
+		(property "Description" "Biases Q1 off with no pack"
 			(at 295.91 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -13289,7 +13300,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R5")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -13306,7 +13317,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3c5247d-e35e-4b46-ae30-54bc78d6a2eb")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR021"
 			(at 255.27 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -13366,7 +13377,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR005")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -13384,7 +13395,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "b3f76899-6269-48da-b0ff-bf707c1a7a3e")
-		(property "Reference" "R8"
+		(property "Reference" "R7"
 			(at 367.03 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13492,7 +13503,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R8")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -13510,7 +13521,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "baf1ed63-f02d-408a-9ff2-c92d892d130a")
-		(property "Reference" "TP2"
+		(property "Reference" "TP1"
 			(at 194.31 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13572,7 +13583,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP2")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -13589,7 +13600,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bb85b663-afa0-4414-844b-a6d205c65719")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR015"
 			(at 232.41 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -13649,7 +13660,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR013")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -13667,7 +13678,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bbe5e313-53fc-4332-9f37-2a3d74bd1350")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR04"
 			(at 114.3 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -13727,7 +13738,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR035")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -13745,7 +13756,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c03c6e72-c097-441d-80ee-ddb0f9c7e16d")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR03"
 			(at 74.93 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -13805,7 +13816,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR036")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -13822,7 +13833,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c5507ded-70ec-430d-8468-52657e99103c")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR09"
 			(at 153.67 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -13882,7 +13893,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR006")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -13899,7 +13910,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cb48891a-9b9a-4538-b267-50bdeeb00ebb")
-		(property "Reference" "C15"
+		(property "Reference" "C2"
 			(at 165.1 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14040,7 +14051,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "C15")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -14058,7 +14069,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "cbc52d4f-bd09-4ec1-8223-c5e47f1adbfb")
-		(property "Reference" "TP5"
+		(property "Reference" "TP4"
 			(at 284.48 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14119,7 +14130,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP5")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -14274,7 +14285,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d412fc22-f2bf-4b16-9c73-2606500d5db2")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR030"
 			(at 293.37 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -14334,7 +14345,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR027")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -14351,7 +14362,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d578a3d5-d100-4ed4-a138-586877c1f404")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR01"
 			(at 31.75 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -14411,7 +14422,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR016")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -14429,7 +14440,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d5c8af97-5d40-4e60-a140-b054b664f19c")
-		(property "Reference" "R6"
+		(property "Reference" "R5"
 			(at 346.71 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14537,7 +14548,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R6")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -14554,7 +14565,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dcd90b82-3b51-48e4-90f6-5f1d14f36bde")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR029"
 			(at 280.67 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -14614,7 +14625,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR012")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -14632,7 +14643,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "e439198d-5c66-4f39-9af2-51570d8c6ea5")
-		(property "Reference" "TP6"
+		(property "Reference" "TP5"
 			(at 284.48 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14693,7 +14704,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "TP6")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -14710,7 +14721,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ecbaed8e-d59d-4b63-86a2-f6214422d5fa")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR028"
 			(at 280.67 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -14770,7 +14781,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR011")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -14788,7 +14799,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "ecf22131-e28a-4717-9819-fc0a861e7a4b")
-		(property "Reference" "R7"
+		(property "Reference" "R6"
 			(at 356.87 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14896,7 +14907,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "R7")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -14914,7 +14925,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ed2b3b2f-72da-4b90-8307-d12389fb279b")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR025"
 			(at 275.59 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -14974,7 +14985,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR034")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -14991,7 +15002,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f19cad7b-9c79-4349-9691-ecb7ddb63609")
-		(property "Reference" "#PWR003"
+		(property "Reference" "#PWR011"
 			(at 162.56 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -15051,7 +15062,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "#PWR003")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -15069,7 +15080,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f7efe20d-7476-40a2-8771-9324961eff83")
-		(property "Reference" "Q1"
+		(property "Reference" "Q2"
 			(at 287.02 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15113,7 +15124,7 @@
 				)
 			)
 		)
-		(property "Description" "AN-171 Fig 7 (charger-safe reverse-battery protection): MP2 pass FET in the battery line, drain to J2 +, source to VBAT, gate to R4 (47k to GND) and Q2 drain. SOT-23 pinout 1 G, 2 S, 3 D. Alternates: Vds >= 12 V, Vgs >= +-8 V, Vgs(th) max <= 1.5 V, Rds(on) <= 150 mOhm at -2.5 V"
+		(property "Description" "Pass FET in the battery line, drain to J2 +, source to VBAT, gate to R3 (47k to GND) and Q1 drain. SOT-23 pinout 1 G, 2 S, 3 D. Alternates: Vds >= 12 V, Vgs >= +-8 V, Vgs(th) max <= 1.5 V, Rds(on) <= 150 mOhm at -2.5 V"
 			(at 285.75 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -15191,7 +15202,7 @@
 		(instances
 			(project "FlexAudioLink"
 				(path "/83ca152a-d93c-4f75-91ae-8c2c15978816/c5ee7932-8f65-4d20-90f4-e3967d6f0740"
-					(reference "Q1")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
