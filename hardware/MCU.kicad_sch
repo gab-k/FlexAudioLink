@@ -3903,9 +3903,9 @@
 		)
 		(uuid "06d295b2-a52d-41e1-8bdc-036419c88344")
 	)
-	(text "Keep the J101 pads and three locating holes clear of components."
+	(text "Keep the J101 pads and locating\nholes clear of components."
 		(exclude_from_sim no)
-		(at 209.55 116.84 0)
+		(at 207.01 123.19 0)
 		(effects
 			(font
 				(size 1.27 1.27)
